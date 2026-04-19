@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Open this 😊</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.08);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      max-width: 400px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #60a5fa;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3b82f6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2 id="text">Smile and open this 😊</h2>
+    <button onclick="nextStep()">Open</button>
+  </div>
+
+  <script>
+    let step = 0;
+
+    function nextStep() {
+      const text = document.getElementById("text");
+
+      if (step === 0) {
+        text.innerHTML = "Nooo 😒 you are not smiling";
+        step++;
+      } else if (step === 1) {
+        text.innerHTML = "It will only open when you smile 😊";
+        step++;
+      } else if (step === 2) {
+        text.innerHTML = "Still not smiling 😑";
+        step++;
+      } else {
+        text.innerHTML = `
+          <h2>Good luck, Manisha 💙</h2>
+          <p>
+            Not because you need luck…<br>
+            but because today deserves to see how strong you are.
+          </p>
+          <p>
+            You’ve already done the hard part.<br>
+            Just go and show it.
+          </p>
+          <p><b>You’ve got this. Always.</b></p>
+        `;
+      }
+    }
+  </script>
+
+</body>
+</html>
